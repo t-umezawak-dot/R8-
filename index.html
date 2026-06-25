@@ -68,25 +68,26 @@
 
 <script>
   // name … コンテスト名
-  // hp   … 公式HP（トップ等）。"" にするとコンテスト名でGoogle検索に飛びます。
+  // hp   … 公式HP（募集要項等）。"" にするとコンテスト名でGoogle検索に飛びます。
   // url  … 受賞作品ページ。"" にするとコンテスト名+受賞作品でGoogle検索に飛びます。
   var DATA = [
     {name:"SEITOフォトコン", hp:"https://www.dwc.doshisha.ac.jp/seito_photocon/", url:"https://www.dwc.doshisha.ac.jp/seito_photocon/award/2025/"},
-    {name:"JAMCA PRIZE", hp:"https://photo-con.jp/", url:"https://photo-con.jp/nyusyo_2025/ph_student.php"},
-    {name:"高校生フォトグランプリ", hp:"https://npi.ac.jp/", url:"https://npi.ac.jp/topics/2025/10/10/27890"},
-    {name:"全国スポーツ写真コンクール", hp:"http://www.sportsarts.gr.jp/", url:"http://www.sportsarts.gr.jp/event_2025.html"},
+    {name:"JAMCA PRIZE", hp:"https://photo-con.jp/index_amateur.html", url:"https://photo-con.jp/nyusyo_2025/ph_student.php"},
+    {name:"高校生フォトグランプリ", hp:"https://npi.ac.jp/photograndprix", url:"https://npi.ac.jp/topics/2025/10/10/27890"},
+    {name:"全国スポーツ写真コンクール", hp:"http://www.sportsarts.gr.jp/event.html", url:"http://www.sportsarts.gr.jp/event_2025.html"},
     {name:"ダヴィンチを探せ", hp:"https://davinci.osaka-geidai.ac.jp/", url:"https://davinci.osaka-geidai.ac.jp/leonardo2025/sakuhin/index.html"},
-    {name:"AIDEM はたらくすがた", hp:"https://www.aidem.co.jp/csr/photocontest/", url:"https://www.aidem.co.jp/csr/photocontest/award/hs-list.html"},
+    {name:"AIDEM はたらくすがた", hp:"https://www.aidem.co.jp/csr/photocontest/application/index.html", url:"https://www.aidem.co.jp/csr/photocontest/award/hs-list.html"},
     {name:"日韓中フォトコンテストなど", hp:"https://zk-s.com/", url:"https://zk-s.com/kako.html"},
     {name:"生命を見つめるフォト＆エッセー", hp:"https://jigyou.yomiuri.co.jp/photo-essay/", url:"https://jigyou.yomiuri.co.jp/photo-essay/works2026.html"},
-    {name:"よみうり写真大賞", hp:"https://www.yomiuri.co.jp/photograph/", url:"https://www.yomiuri.co.jp/photograph/photogp/20251208-GYT8T00052/"},
-    {name:"キヤノンフォトコンテスト", hp:"https://personal.canon.jp/event/photocontest", url:"https://personal.canon.jp/event/photocontest/archive/contest59/result/u30"},
-    {name:"夕陽丘うえまち写真コンテスト", hp:"https://isshinji.net/photocon/", url:"https://isshinji.net/photocon/18th/"},
-    {name:"学校制服フォトコンテスト", hp:"https://kanko-gakuseifuku.co.jp/uniform_photo/", url:"https://kanko-gakuseifuku.co.jp/uniform_photo/result/2025"},
-    {name:"高校生デジタルフォトコンテスト", hp:"https://www.neec.ac.jp/project/contest/photo/", url:"https://www.neec.ac.jp/project/contest/photo/2025/"},
-    {name:"動物写真コンテスト", hp:"https://www.photo-asahi.com/", url:"https://www.photo-asahi.com/contest/10/1368/result/1566/"},
-    {name:"ソフトクリームフォトコンテスト", hp:"https://www.softcream.org/photo-contest/", url:"https://www.softcream.org/photo-contest/contest-2025-21/"},
-    {name:"TopEyeフォトコンテスト 第2回", hp:"https://nij.nikon.com/cms/connect/topeye/", url:"https://nij.nikon.com/cms/connect/topeye/204/book/#target/page_no=1"},
+    {name:"よみうり写真大賞", hp:"https://www.yomiuri.co.jp/media/2026/01/photogp48_requirement.pdf", url:"https://www.yomiuri.co.jp/photograph/photogp/20251208-GYT8T00052/"},
+    {name:"鉄道のある風景写真コンテスト", hp:"https://www.jrtt.go.jp/corporate/public_relations/photo_contest/asset/dda2a085646b4911d2392e541773e0e4_1.pdf", url:"https://www.jrtt.go.jp/corporate/public_relations/photo_contest/"},
+    {name:"キヤノンフォトコンテスト", hp:"https://personal.canon.jp/event/photocontest/contest60/outline", url:"https://personal.canon.jp/event/photocontest/archive/contest59/result/u30"},
+    {name:"夕陽丘うえまち写真コンテスト", hp:"https://isshinji.net/pdf/19_DL.pdf", url:"https://isshinji.net/photocon/18th/"},
+    {name:"学校制服フォトコンテスト", hp:"https://kanko-gakuseifuku.co.jp/uniform_photo/entry/", url:"https://kanko-gakuseifuku.co.jp/uniform_photo/result/2025"},
+    {name:"高校生デジタルフォトコンテスト", hp:"https://www.neec.ac.jp/project/contest/", url:"https://www.neec.ac.jp/project/contest/photo/2025/"},
+    {name:"動物写真コンテスト", hp:"https://www.photo-asahi.com/contest/10/1503/entry/", url:"https://www.photo-asahi.com/contest/10/1368/result/1566/"},
+    {name:"ソフトクリームフォトコンテスト", hp:"https://soft-cream.mitte-x.istsw.jp/index.html?cn=218", url:"https://www.softcream.org/photo-contest/contest-2025-21/"},
+    {name:"TopEyeフォトコンテスト 第2回", hp:"https://nij.nikon.com/cms/connect/topeye/pdf/2026_TopEye_photocontest.pdf", url:"https://nij.nikon.com/cms/connect/topeye/204/book/#target/page_no=1"},
     {name:"三輪山フォトコンテスト", hp:"https://oomiwa.or.jp/topics/miwaphoto_boshu/", url:"https://oomiwa.or.jp/topics/miwaphoto_boshu/miwaphoto_list/#linktop"},
     {name:"大阪成蹊 全国アート＆デザインコンペ", hp:"https://univ.osaka-seikei.jp/lp/art-design-competition/", url:"https://univ.osaka-seikei.jp/lp/art-design-competition/pdf/2025h.pdf"}
   ];
