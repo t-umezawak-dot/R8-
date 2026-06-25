@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<base target="_top">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#15110E;
+    --surface:#1E1916;
+    --surface-hi:#28221D;
+    --ink:#EFE9E0;
+    --ink-dim:#9A8F83;
+    --ink-faint:#6A6158;
+    --safelight:#E8513A;
+    --line:#332B25;
+    --radius:3px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans JP",sans-serif;line-height:1.6;
+    -webkit-font-smoothing:antialiased;padding:22px 0 54px;overflow-x:hidden;
+  }
+  .mono{font-family:"Space Mono",monospace}
+
+  /* ===== リスト ===== */
+  .grid{display:grid;grid-template-columns:1fr;gap:13px;padding:0 18px}
+  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr;padding:0 24px}}
+  @media(min-width:1000px){.grid{grid-template-columns:1fr 1fr 1fr;max-width:1180px;margin:0 auto}}
+
+  .card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 19px 18px;transition:border-color .18s;animation:rise .5s both;display:flex;flex-direction:column}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .card:hover{border-color:var(--ink-faint)}
+  .fc{position:absolute;width:13px;height:13px;border:1.5px solid var(--ink-faint);transition:.2s;opacity:.45}
+  .fc.tl{top:8px;left:8px;border-right:0;border-bottom:0}
+  .fc.tr{top:8px;right:8px;border-left:0;border-bottom:0}
+  .fc.bl{bottom:8px;left:8px;border-right:0;border-top:0}
+  .fc.br{bottom:8px;right:8px;border-left:0;border-top:0}
+  .card:hover .fc{opacity:1;border-color:var(--safelight);width:16px;height:16px}
+
+  .name{font-family:"Shippori Mincho B1",serif;font-weight:700;font-size:19px;line-height:1.42;margin-bottom:auto;padding:4px 0 20px}
+
+  /* ===== ボタン2分割 ===== */
+  .btn-row{display:flex;gap:8px;width:100%}
+  .go-btn{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;border-radius:var(--radius);padding:12px 10px;font-size:13px;font-weight:500;transition:.16s;cursor:pointer;white-space:nowrap}
+  .go-btn .arr{transition:.16s;font-family:"Space Mono",monospace}
+  .go-btn:hover .arr{transform:translateX(2px)}
+
+  /* 左：公式HP（アウトライン系） */
+  .hp-btn{background:transparent;color:var(--ink-dim);border:1px solid var(--line)}
+  .hp-btn:hover{background:var(--surface-hi);border-color:var(--ink-faint);color:var(--ink)}
+
+  /* 右：受賞作品（今までどおり） */
+  .award-btn{background:var(--surface-hi);color:var(--ink);border:1px solid var(--line)}
+  .award-btn:hover{background:var(--safelight);border-color:var(--safelight);color:#1a0f0c}
+
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+  <main class="grid" id="grid"></main>
+
+<script>
+  // name … コンテスト名
+  // hp   … 公式HP（トップ等）。"" にするとコンテスト名でGoogle検索に飛びます。
+  // url  … 受賞作品ページ。"" にするとコンテスト名+受賞作品でGoogle検索に飛びます。
+  var DATA = [
+    {name:"SEITOフォトコン", hp:"https://www.dwc.doshisha.ac.jp/seito_photocon/", url:"https://www.dwc.doshisha.ac.jp/seito_photocon/award/2025/"},
+    {name:"JAMCA PRIZE", hp:"https://photo-con.jp/", url:"https://photo-con.jp/nyusyo_2025/ph_student.php"},
+    {name:"高校生フォトグランプリ", hp:"https://npi.ac.jp/", url:"https://npi.ac.jp/topics/2025/10/10/27890"},
+    {name:"全国スポーツ写真コンクール", hp:"http://www.sportsarts.gr.jp/", url:"http://www.sportsarts.gr.jp/event_2025.html"},
+    {name:"ダヴィンチを探せ", hp:"https://davinci.osaka-geidai.ac.jp/", url:"https://davinci.osaka-geidai.ac.jp/leonardo2025/sakuhin/index.html"},
+    {name:"AIDEM はたらくすがた", hp:"https://www.aidem.co.jp/csr/photocontest/", url:"https://www.aidem.co.jp/csr/photocontest/award/hs-list.html"},
+    {name:"日韓中フォトコンテストなど", hp:"https://zk-s.com/", url:"https://zk-s.com/kako.html"},
+    {name:"生命を見つめるフォト＆エッセー", hp:"https://jigyou.yomiuri.co.jp/photo-essay/", url:"https://jigyou.yomiuri.co.jp/photo-essay/works2026.html"},
+    {name:"よみうり写真大賞", hp:"https://www.yomiuri.co.jp/photograph/", url:"https://www.yomiuri.co.jp/photograph/photogp/20251208-GYT8T00052/"},
+    {name:"キヤノンフォトコンテスト", hp:"https://personal.canon.jp/event/photocontest", url:"https://personal.canon.jp/event/photocontest/archive/contest59/result/u30"},
+    {name:"夕陽丘うえまち写真コンテスト", hp:"https://isshinji.net/photocon/", url:"https://isshinji.net/photocon/18th/"},
+    {name:"学校制服フォトコンテスト", hp:"https://kanko-gakuseifuku.co.jp/uniform_photo/", url:"https://kanko-gakuseifuku.co.jp/uniform_photo/result/2025"},
+    {name:"高校生デジタルフォトコンテスト", hp:"https://www.neec.ac.jp/project/contest/photo/", url:"https://www.neec.ac.jp/project/contest/photo/2025/"},
+    {name:"動物写真コンテスト", hp:"https://www.photo-asahi.com/", url:"https://www.photo-asahi.com/contest/10/1368/result/1566/"},
+    {name:"ソフトクリームフォトコンテスト", hp:"https://www.softcream.org/photo-contest/", url:"https://www.softcream.org/photo-contest/contest-2025-21/"},
+    {name:"TopEyeフォトコンテスト 第2回", hp:"https://nij.nikon.com/cms/connect/topeye/", url:"https://nij.nikon.com/cms/connect/topeye/204/book/#target/page_no=1"},
+    {name:"三輪山フォトコンテスト", hp:"https://oomiwa.or.jp/topics/miwaphoto_boshu/", url:"https://oomiwa.or.jp/topics/miwaphoto_boshu/miwaphoto_list/#linktop"},
+    {name:"大阪成蹊 全国アート＆デザインコンペ", hp:"https://univ.osaka-seikei.jp/lp/art-design-competition/", url:"https://univ.osaka-seikei.jp/lp/art-design-competition/pdf/2025h.pdf"}
+  ];
+
+  // GASのiframe内でも確実に新規タブで開くための関数
+  function openLink(url){
+    window.open(url, '_blank', 'noopener');
+  }
+
+  var grid = document.getElementById('grid');
+  grid.innerHTML = DATA.map(function(d,i){
+    var hpHref = d.hp ? d.hp : "https://www.google.com/search?q="+encodeURIComponent(d.name);
+    var awHref = d.url ? d.url : "https://www.google.com/search?q="+encodeURIComponent(d.name+" 受賞作品");
+    var hpSafe = hpHref.replace(/'/g, "\\'");
+    var awSafe = awHref.replace(/'/g, "\\'");
+    return '<article class="card" style="animation-delay:'+Math.min(i*40,320)+'ms">'
+      + '<span class="fc tl"></span><span class="fc tr"></span><span class="fc bl"></span><span class="fc br"></span>'
+      + '<h2 class="name">'+d.name+'</h2>'
+      + '<div class="btn-row">'
+      +   '<a class="go-btn hp-btn" href="'+hpHref+'" target="_blank" rel="noopener" onclick="openLink(\''+hpSafe+'\');return false;">公式HP <span class="arr">&#8599;</span></a>'
+      +   '<a class="go-btn award-btn" href="'+awHref+'" target="_blank" rel="noopener" onclick="openLink(\''+awSafe+'\');return false;">受賞作品 <span class="arr">&#8599;</span></a>'
+      + '</div>'
+      + '</article>';
+  }).join('');
+</script>
+</body>
+</html>
